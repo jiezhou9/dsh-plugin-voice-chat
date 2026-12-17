@@ -11,7 +11,22 @@ Call-style voice mode for the DSH composer. This is an independent community plu
 
 ## Installation
 
-This plugin is distributed as a local DSH bundle (it is not published to npm).
+This plugin is a DSH bundle. The quickest way is to install it directly from GitHub inside DSH.
+
+### Install from GitHub inside DSH (recommended)
+
+1. In DSH, open **Plugins**, choose **Add plugin**, and enter the repository address:
+
+   ```text
+   https://github.com/jiezhou9/dsh-voice-chat
+   ```
+
+   `github:jiezhou9/dsh-voice-chat` also works. DSH downloads the repository through pnpm and installs the bundle.
+2. Enable the `dsh-voice-chat` bundle/plugin row if it is not enabled automatically.
+3. In the same profile, enable the official **Voice Input** and **Read Aloud** bundles, and keep the stock Session/model-selection services available.
+4. Refresh the DSH page (or start a new chat). The phone button appears beside Send.
+
+### Install from a local checkout
 
 1. Clone the repository:
 
@@ -19,9 +34,10 @@ This plugin is distributed as a local DSH bundle (it is not published to npm).
    git clone https://github.com/jiezhou9/dsh-voice-chat.git
    ```
 
-2. In DSH, open **Plugins**, choose **Add plugin**, and select the cloned `dsh-voice-chat` directory. Enable the `dsh-voice-chat` bundle/plugin row if it is not enabled automatically. (Developers using the plugin manager can install the same local package directory.)
-3. In the same profile, enable the official **Voice Input** and **Read Aloud** bundles, and keep the stock Session/model-selection services available.
-4. Refresh the DSH page (or start a new chat). The phone button appears beside Send.
+2. In DSH, open **Plugins**, choose **Add plugin**, and select the cloned `dsh-voice-chat` directory.
+3. Complete steps 2–4 above.
+
+> This repository is not published to npm. The npm package `dsh-voice-chat` belongs to a different plugin; install this plugin from the GitHub address above (or the local checkout) to avoid installing the wrong package.
 
 ## Usage
 
