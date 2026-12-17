@@ -7,7 +7,7 @@
   "author": "jiezhou9",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jiezhou9/dsh-plugin-voice-chat.git"
+    "url": "git+https://github.com/jiezhou9/dsh-plugin-voice-chat.git"
   },
   "homepage": "https://github.com/jiezhou9/dsh-plugin-voice-chat#readme",
   "bugs": {
