@@ -11,9 +11,22 @@ Call-style voice mode for the DSH composer. This is an independent community plu
 
 ## Installation
 
-This plugin is a DSH bundle. The quickest way is to install it directly from GitHub inside DSH.
+This plugin is a DSH bundle. Install it from npm using its short package name, or directly from GitHub.
 
-### Install from GitHub inside DSH (recommended)
+### Install from npm (recommended)
+
+1. In DSH, open **Plugins**, choose **Add plugin**, and enter the package name:
+
+   ```text
+   dsh-plugin-voice-chat
+   ```
+
+   `dsh-plugin-voice-chat@0.3.1` pins this release. DSH installs the package from npm.
+2. Enable the `dsh-plugin-voice-chat` bundle/plugin row if it is not enabled automatically.
+3. In the same profile, enable the official **Voice Input** and **Read Aloud** bundles, and keep the stock Session/model-selection services available.
+4. Refresh the DSH page (or start a new chat). The phone button appears beside Send.
+
+### Install from GitHub
 
 1. In DSH, open **Plugins**, choose **Add plugin**, and enter the repository address:
 
@@ -22,9 +35,7 @@ This plugin is a DSH bundle. The quickest way is to install it directly from Git
    ```
 
    `github:jiezhou9/dsh-plugin-voice-chat` also works. DSH downloads the repository through pnpm and installs the bundle.
-2. Enable the `dsh-plugin-voice-chat` bundle/plugin row if it is not enabled automatically.
-3. In the same profile, enable the official **Voice Input** and **Read Aloud** bundles, and keep the stock Session/model-selection services available.
-4. Refresh the DSH page (or start a new chat). The phone button appears beside Send.
+2. Complete steps 2–4 above.
 
 ### Install from a local checkout
 
@@ -37,7 +48,7 @@ This plugin is a DSH bundle. The quickest way is to install it directly from Git
 2. In DSH, open **Plugins**, choose **Add plugin**, and select the cloned `dsh-plugin-voice-chat` directory.
 3. Complete steps 2–4 above.
 
-> This repository is not yet published to npm; install it from the GitHub address above (or the local checkout). The npm package `dsh-voice-chat` belongs to a different plugin, so do not install that bare name expecting this plugin.
+> The npm package `dsh-plugin-voice-chat` is this plugin. The similarly named npm package `dsh-voice-chat` belongs to a different plugin; do not confuse the names.
 
 ## Usage
 
