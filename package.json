@@ -1,22 +1,22 @@
 {
-  "name": "dsh-voice-chat",
+  "name": "dsh-plugin-voice-chat",
   "version": "0.3.1",
-  "private": true,
   "type": "module",
   "description": "Call-style hands-free voice mode for the DSH composer: detect speech, interrupt thinking or replies by voice, transcribe, submit, read replies aloud, and lower reasoning effort while chatting.",
   "license": "MIT",
   "author": "jiezhou9",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jiezhou9/dsh-voice-chat.git"
+    "url": "https://github.com/jiezhou9/dsh-plugin-voice-chat.git"
   },
-  "homepage": "https://github.com/jiezhou9/dsh-voice-chat#readme",
+  "homepage": "https://github.com/jiezhou9/dsh-plugin-voice-chat#readme",
   "bugs": {
-    "url": "https://github.com/jiezhou9/dsh-voice-chat/issues"
+    "url": "https://github.com/jiezhou9/dsh-plugin-voice-chat/issues"
   },
   "keywords": [
     "dsh",
     "dsh-plugin",
+    "deepseek-harness",
     "voice",
     "speech",
     "tts",

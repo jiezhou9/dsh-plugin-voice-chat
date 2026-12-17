@@ -147,7 +147,7 @@ const sandbox = {
 vm.createContext(sandbox)
 const clientPath = path.join(__dirname, '..', 'client.js')
 vm.runInContext(fs.readFileSync(clientPath, 'utf8'), sandbox, { filename: clientPath })
-if (!loaded || loaded.id !== 'dsh-voice-chat') throw new Error('module did not register with the expected id')
+if (!loaded || loaded.id !== 'dsh-plugin-voice-chat') throw new Error('module did not register with the expected id')
 
 const fakeReact = {
   createElement(type, props, ...children) {
@@ -267,7 +267,7 @@ if (JSON.stringify(zhKeys) !== JSON.stringify(enKeys)) throw new Error('zh and e
 if (registrations.length !== 2) throw new Error('expected two slot registrations, got ' + registrations.length)
 const summary = registrations.map(({ options }) => ({ name: options.name, id: options.id, order: options.order, locale: options.locale }))
 
-const injected = registrations.find(({ options }) => options.id === 'dsh-voice-chat-call').options.inject('session-1')
+const injected = registrations.find(({ options }) => options.id === 'dsh-plugin-voice-chat-call').options.inject('session-1')
 const controller = injected.voiceController
 if (!controller) throw new Error('controller was not injected')
 if (controller.state.get().phase !== 'idle') throw new Error('initial phase is not idle')
@@ -311,7 +311,7 @@ const activeProps = {
   useSessionStatus(selector) { return selector(new Map()) },
   useAccess() { return true },
 }
-const callBar = registrations.find(({ options }) => options.id === 'dsh-voice-chat-status').component
+const callBar = registrations.find(({ options }) => options.id === 'dsh-plugin-voice-chat-status').component
 const activeBar = callBar(activeProps)
 if (!activeBar || typeof activeBar.type !== 'function') throw new Error('active call bar was not rendered while in a call')
 activeBar.type(activeProps)

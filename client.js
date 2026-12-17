@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-voice-chat',
+  id: 'dsh-plugin-voice-chat',
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -241,7 +241,7 @@ window.__ModuleLoader__.load({
           if (Object.is(next, state)) return
           state = next
           for (const listener of [...listeners]) {
-            try { listener() } catch (error) { console.error('dsh-voice-chat store listener failed', error) }
+            try { listener() } catch (error) { console.error('dsh-plugin-voice-chat store listener failed', error) }
           }
         },
         subscribe(listener) {
@@ -505,7 +505,7 @@ window.__ModuleLoader__.load({
             track.addEventListener('ended', () => {
               if (this.lifetime.signal.aborted || !this.recorder || this.recorder.state !== 'recording') return
               void this.dispose()
-              try { onInterrupted?.(new RecordingFailure('interrupted')) } catch (error) { console.error('dsh-voice-chat microphone error handler failed', error) }
+              try { onInterrupted?.(new RecordingFailure('interrupted')) } catch (error) { console.error('dsh-plugin-voice-chat microphone error handler failed', error) }
             }, { signal: this.lifetime.signal })
           }
           this.recorder = new window.MediaRecorder(stream)
@@ -516,7 +516,7 @@ window.__ModuleLoader__.load({
           this.recorder.onerror = () => {
             if (this.lifetime.signal.aborted) return
             void this.dispose()
-            try { onInterrupted?.(new RecordingFailure('recordingFailed')) } catch (error) { console.error('dsh-voice-chat recorder error handler failed', error) }
+            try { onInterrupted?.(new RecordingFailure('recordingFailed')) } catch (error) { console.error('dsh-plugin-voice-chat recorder error handler failed', error) }
           }
           this.recorder.start()
         } catch (error) {
@@ -703,7 +703,7 @@ window.__ModuleLoader__.load({
         this.preRoll = []
         this.preRollSize = 0
         if (this.noiseState) this.noiseState.value = this.noiseFloor
-        try { this.onCalibrated?.() } catch (error) { console.error('dsh-voice-chat calibration handler failed', error) }
+        try { this.onCalibrated?.() } catch (error) { console.error('dsh-plugin-voice-chat calibration handler failed', error) }
       }
 
       pushPreRoll(samples) {
@@ -729,7 +729,7 @@ window.__ModuleLoader__.load({
         this.candidateMs = 0
         this.endThreshold = this.normalThreshold()
         this.silenceMs = 0
-        try { this.onSpeechStart?.() } catch (error) { console.error('dsh-voice-chat speech-start handler failed', error) }
+        try { this.onSpeechStart?.() } catch (error) { console.error('dsh-plugin-voice-chat speech-start handler failed', error) }
         if (this.totalSamples >= this.maxSamples) this.finish('max')
       }
 
@@ -738,7 +738,7 @@ window.__ModuleLoader__.load({
         const manual = reason === 'manual'
         if (!manual && this.voicedMs < VAD_MIN_SPEECH_MS) {
           this.reset()
-          try { this.onSpeechCancelled?.() } catch (error) { console.error('dsh-voice-chat speech-cancel handler failed', error) }
+          try { this.onSpeechCancelled?.() } catch (error) { console.error('dsh-plugin-voice-chat speech-cancel handler failed', error) }
           return
         }
         if (this.totalSamples === 0) {
@@ -758,7 +758,7 @@ window.__ModuleLoader__.load({
           offset += take
         }
         this.ended = true
-        try { this.onUtterance?.(samples, reason) } catch (error) { console.error('dsh-voice-chat utterance handler failed', error) }
+        try { this.onUtterance?.(samples, reason) } catch (error) { console.error('dsh-plugin-voice-chat utterance handler failed', error) }
       }
 
       forceEnd() {
@@ -768,7 +768,7 @@ window.__ModuleLoader__.load({
       discard() {
         if (this.state !== 'speech') return
         this.reset()
-        try { this.onSpeechCancelled?.() } catch (error) { console.error('dsh-voice-chat speech-cancel handler failed', error) }
+        try { this.onSpeechCancelled?.() } catch (error) { console.error('dsh-plugin-voice-chat speech-cancel handler failed', error) }
       }
 
       reset() {
@@ -949,14 +949,14 @@ window.__ModuleLoader__.load({
         if (this.emitted || this.failed) return
         this.emitted = true
         this.releaseAudio()
-        try { this.onUtterance?.(samples, sampleRate, reason) } catch (error) { console.error('dsh-voice-chat utterance handler failed', error) }
+        try { this.onUtterance?.(samples, sampleRate, reason) } catch (error) { console.error('dsh-plugin-voice-chat utterance handler failed', error) }
       }
 
       handleFailure(failure) {
         if (this.disposed || this.failed || this.emitted) return
         this.failed = true
         this.releaseAudio()
-        try { this.onError?.(failure) } catch (error) { console.error('dsh-voice-chat listening error handler failed', error) }
+        try { this.onError?.(failure) } catch (error) { console.error('dsh-plugin-voice-chat listening error handler failed', error) }
       }
 
       finishNow() {
@@ -1152,7 +1152,7 @@ window.__ModuleLoader__.load({
           if (context.state === 'suspended') void context.resume().catch(() => undefined)
           return context
         } catch (error) {
-          console.error('dsh-voice-chat audio output unavailable', error)
+          console.error('dsh-plugin-voice-chat audio output unavailable', error)
           return null
         }
       }
@@ -2874,7 +2874,7 @@ window.__ModuleLoader__.load({
     return {
       inject: ['remote', 'slots', 'locale', 'uiSession.sessionStatus', 'conversation'],
       apply(ctx) {
-        ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-voice-chat: locale dictionaries')
+        ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-plugin-voice-chat: locale dictionaries')
         ctx.inject(['remote.speech', 'remote.readAloud', 'remote.session', 'remote.models', 'slots', 'locale', 'conversation'], (scope) => {
           const controller = new VoiceCallController({
             speech: scope.remote.speech,
@@ -2886,7 +2886,7 @@ window.__ModuleLoader__.load({
             },
             turnCancel: sessionId => scope.remote.session.cancel({ sessionId }),
           })
-          scope.effect(() => () => controller.dispose(), 'dsh-voice-chat: controller')
+          scope.effect(() => () => controller.dispose(), 'dsh-plugin-voice-chat: controller')
           scope.effect(() => {
             const onVisibility = () => { if (document.hidden) controller.hangUp() }
             const onPageHide = () => controller.hangUp()
@@ -2902,18 +2902,18 @@ window.__ModuleLoader__.load({
               window.removeEventListener('pagehide', onPageHide)
               window.removeEventListener('blur', onBlur)
             }
-          }, 'dsh-voice-chat: page lifecycle')
+          }, 'dsh-plugin-voice-chat: page lifecycle')
           const injected = () => ({ voiceController: controller })
           scope.slots.inject('conversation.input.right', () => scope.slots.register({
             name: 'conversation.input.right',
-            id: 'dsh-voice-chat-call',
+            id: 'dsh-plugin-voice-chat-call',
             order: 30,
             locale: NS,
             inject: injected,
           }, VoiceCallButton))
           scope.slots.inject('conversation.input.dock', () => scope.slots.register({
             name: 'conversation.input.dock',
-            id: 'dsh-voice-chat-status',
+            id: 'dsh-plugin-voice-chat-status',
             order: 30,
             locale: NS,
             inject: injected,

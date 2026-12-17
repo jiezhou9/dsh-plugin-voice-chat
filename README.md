@@ -1,4 +1,4 @@
-# dsh-voice-chat
+# dsh-plugin-voice-chat
 
 Call-style voice mode for the DSH composer. This is an independent community plugin, not affiliated with or endorsed by DeepSeek.
 
@@ -18,11 +18,11 @@ This plugin is a DSH bundle. The quickest way is to install it directly from Git
 1. In DSH, open **Plugins**, choose **Add plugin**, and enter the repository address:
 
    ```text
-   https://github.com/jiezhou9/dsh-voice-chat
+   https://github.com/jiezhou9/dsh-plugin-voice-chat
    ```
 
-   `github:jiezhou9/dsh-voice-chat` also works. DSH downloads the repository through pnpm and installs the bundle.
-2. Enable the `dsh-voice-chat` bundle/plugin row if it is not enabled automatically.
+   `github:jiezhou9/dsh-plugin-voice-chat` also works. DSH downloads the repository through pnpm and installs the bundle.
+2. Enable the `dsh-plugin-voice-chat` bundle/plugin row if it is not enabled automatically.
 3. In the same profile, enable the official **Voice Input** and **Read Aloud** bundles, and keep the stock Session/model-selection services available.
 4. Refresh the DSH page (or start a new chat). The phone button appears beside Send.
 
@@ -31,13 +31,13 @@ This plugin is a DSH bundle. The quickest way is to install it directly from Git
 1. Clone the repository:
 
    ```sh
-   git clone https://github.com/jiezhou9/dsh-voice-chat.git
+   git clone https://github.com/jiezhou9/dsh-plugin-voice-chat.git
    ```
 
-2. In DSH, open **Plugins**, choose **Add plugin**, and select the cloned `dsh-voice-chat` directory.
+2. In DSH, open **Plugins**, choose **Add plugin**, and select the cloned `dsh-plugin-voice-chat` directory.
 3. Complete steps 2–4 above.
 
-> This repository is not published to npm. The npm package `dsh-voice-chat` belongs to a different plugin; install this plugin from the GitHub address above (or the local checkout) to avoid installing the wrong package.
+> This repository is not yet published to npm; install it from the GitHub address above (or the local checkout). The npm package `dsh-voice-chat` belongs to a different plugin, so do not install that bare name expecting this plugin.
 
 ## Usage
 
@@ -83,7 +83,7 @@ The composer, typing, Send, and normal replies stay available during a call. Han
 
 Run the local logic checks with `node test/client-smoke.cjs` (also `npm test`; Node 24, no `npm install` needed). The suite has 56 summary checks plus rendered-bar assertions and uses stub React and browser audio APIs to cover slot registration, controller states, the auto-send safety gate, the reply trigger, read-aloud pacing, WAV/transcription orchestration, and the hands-free VAD/loop with synthetic 16 kHz and 48 kHz audio frames, including first-window calibration, transient/half-speech/quiet-start/all-speech calibration, nonzero-floor reuse and reset, quiet speech, steady and post-calibration low-level noise, sub-threshold-noise endpointing, discard, forced endpoint, max-duration handling and the 30 s local cap, empty-transcript retry and limit, calibration/resume timeouts, Hands-free toggling, catalog failure and reply-to-listening resume. It also covers voice barge-in (confirmation, short-barge discard and reading-stopped notice, later short blips not repeating the notice, abort/transcription, TTS-finish and Stop-speaking promotion, mid-reply re-arm, barge teardown when Hands-free is turned off, sensitive vs standard thresholds and onset-candidate reset, thinking-phase interruption and thinking-stopped notice, thinking-monitor disarm/re-arm/guard disposal and Interrupt-reply disposal), Fast chat apply/restore/already-lowest/manual-override/paused/deferred-catalog/hang-up restore/retry/projection-echo paths plus in-flight hang-up, failure-after-echo, deferred user override and toggle-during-apply cases, interrupted-tail auto-read filtering, Interrupt reply's Host cancel success/failure plus floor handling, rendered-bar access/subagent/pending-interaction gating (unsupported controls hidden), and rendered hints for armed barge-in, thinking voice interrupt, and applied/paused/unavailable Fast chat. It does not replace a live check in the browser.
 
-The same checks run in GitHub Actions (`.github/workflows/test.yml`). Issues and pull requests are welcome at <https://github.com/jiezhou9/dsh-voice-chat>.
+The same checks run in GitHub Actions (`.github/workflows/test.yml`). Issues and pull requests are welcome at <https://github.com/jiezhou9/dsh-plugin-voice-chat>.
 
 ## License
 
